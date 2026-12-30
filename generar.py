@@ -52,6 +52,10 @@ def etiqueta(nombre):  # "azul-oscuro" → "PatzCode Azul Oscuro"
 def a(c, alpha):  # color con transparencia, #RRGGBBAA
     return c + alpha
 
+def mezcla(c1, c2, t):  # c1 llevado un t (0–1) hacia c2
+    x = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]; y = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(u + (v - u) * t):02X}" for u, v in zip(x, y))
+
 def tema(nombre, p):
     d = p["kind"] == "dark"
     colores = {
@@ -101,14 +105,19 @@ def tema(nombre, p):
         "panelTitle.inactiveForeground": p["dim"], "panelSectionHeader.background": p["side"],
         "statusBar.background": p["status"], "statusBar.foreground": p["statusFg"], "statusBar.border": p["line"],
         "statusBar.noFolderBackground": p["status"], "statusBar.debuggingBackground": p["str"], "statusBar.debuggingForeground": p["onAccent"] if d else p["dbgFg"],
-        "statusBarItem.remoteBackground": p.get("remote", p["accent"]), "statusBarItem.remoteForeground": p["onAccent"], "statusBarItem.hoverBackground": "#FFFFFF22",
+        "statusBarItem.remoteBackground": p.get("remote", p["accent"]), "statusBarItem.remoteForeground": p["onAccent"], "statusBarItem.hoverBackground": "#FFFFFF22", "statusBarItem.hoverForeground": p["statusFg"],
+        "statusBarItem.activeBackground": "#FFFFFF33", "statusBarItem.compactHoverBackground": "#FFFFFF22",
+        "statusBarItem.remoteHoverBackground": mezcla(p.get("remote", p["accent"]), "#FFFFFF" if d else "#000000", .14), "statusBarItem.remoteHoverForeground": p["onAccent"],
         "input.background": p["chrome"] if d else "#FFFFFF", "input.foreground": p["fg"], "input.border": p["line"],
         "input.placeholderForeground": p["dim"], "inputOption.activeBorder": p["accent"], "inputOption.activeBackground": a(p["accent"], "33"),
         "inputValidation.errorBorder": p["err"], "inputValidation.warningBorder": p["str"],
         "dropdown.background": p["side"], "dropdown.border": p["line"], "dropdown.foreground": p["fg"],
         "checkbox.background": p["chrome"] if d else "#FFFFFF", "checkbox.border": p["dim"], "checkbox.foreground": p["fg"],
-        "button.background": p["accent"], "button.foreground": p["onAccent"], "button.hoverBackground": p["fn"],
-        "button.secondaryBackground": p["sel"], "button.secondaryForeground": p["fg"], "button.secondaryHoverBackground": p["hover"],
+        # hover: el mismo color, un poco más claro en oscuro y más oscuro en claro (antes tomaba el color de las funciones)
+        "button.background": p["accent"], "button.foreground": p["onAccent"],
+        "button.hoverBackground": mezcla(p["accent"], "#FFFFFF" if d else "#000000", .14),
+        "button.secondaryBackground": p["sel"], "button.secondaryForeground": p["fg"],
+        "button.secondaryHoverBackground": mezcla(p["sel"], p["fg"], .12),
         "badge.background": p["sel"], "badge.foreground": p["fg"], "progressBar.background": p["accent"],
         "scrollbarSlider.background": a(p["dim"], "33"), "scrollbarSlider.hoverBackground": a(p["dim"], "55"), "scrollbarSlider.activeBackground": a(p["dim"], "77"),
         "menu.background": p["side"], "menu.foreground": p["fg"], "menu.selectionBackground": p["sel"], "menu.selectionForeground": p["fg"],

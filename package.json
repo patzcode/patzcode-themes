@@ -2,7 +2,7 @@
   "name": "patzcode-themes",
   "displayName": "PatzCode Themes",
   "description": "Seis temas sobrios para VS Code: azul, rojo y verde, en oscuro y claro. Texto y código con contraste mínimo de 4.5:1.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "patzcode",
   "license": "MIT",
   "icon": "icon.png",
