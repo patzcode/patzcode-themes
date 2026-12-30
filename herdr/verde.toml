@@ -1,0 +1,25 @@
+# PatzCode Verde: colores de herdr, generados por generar.py
+
+[theme.custom.dark]
+panel_bg = "reset"
+sidebar_bg = "reset"
+active_row_bg = "#14252D"
+selection_bg = "#1E3440"
+accent = "#5FC7B8"
+text = "#D3DFE2"
+red = "#E07A86"
+green = "#9BCB8F"
+yellow = "#E8B05C"
+blue = "#7AA7E6"
+
+[theme.custom.light]
+panel_bg = "reset"
+sidebar_bg = "reset"
+active_row_bg = "#EAF2F0"
+selection_bg = "#D7E8E4"
+accent = "#0B7166"
+text = "#1E2B30"
+red = "#B0344A"
+green = "#3A7136"
+yellow = "#985800"
+blue = "#2C5FB3"

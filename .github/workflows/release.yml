@@ -1,0 +1,40 @@
+name: Publicar
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions: {}
+
+jobs:
+  pruebas:
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+
+  github:
+    name: Versión en GitHub
+    needs: pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: La etiqueta coincide con package.json
+        run: test "$TAG" = "v$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+      - run: python3 empaquetar.py
+      - name: Crear la versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${TAG#v}"
+          awk -v v="## $v" '$0==v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notas.md
+          gh release create "$TAG" "patzcode-themes-$v.vsix" --verify-tag --title "PatzCode Themes $v" --notes-file notas.md

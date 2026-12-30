@@ -1,0 +1,81 @@
+{
+  "name": "patzcode-themes",
+  "displayName": "PatzCode Themes",
+  "description": "Seis temas sobrios para VS Code: azul, rojo y verde, en oscuro y claro. Texto y código con contraste mínimo de 4.5:1.",
+  "version": "1.0.0",
+  "publisher": "patzcode",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#16191D",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "dark theme",
+    "light theme",
+    "tema",
+    "oscuro",
+    "claro",
+    "azul",
+    "rojo",
+    "verde",
+    "contrast",
+    "accesible",
+    "herdr"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/patzcode/patzcode-themes.git"
+  },
+  "bugs": {
+    "url": "https://github.com/patzcode/patzcode-themes/issues"
+  },
+  "homepage": "https://github.com/patzcode/patzcode-themes#readme",
+  "contributes": {
+    "themes": [
+      {
+        "id": "PatzCode Azul Oscuro",
+        "label": "PatzCode Azul Oscuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/patzcode-azul-oscuro-color-theme.json"
+      },
+      {
+        "id": "PatzCode Azul Claro",
+        "label": "PatzCode Azul Claro",
+        "uiTheme": "vs",
+        "path": "./themes/patzcode-azul-claro-color-theme.json"
+      },
+      {
+        "id": "PatzCode Rojo Oscuro",
+        "label": "PatzCode Rojo Oscuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/patzcode-rojo-oscuro-color-theme.json"
+      },
+      {
+        "id": "PatzCode Rojo Claro",
+        "label": "PatzCode Rojo Claro",
+        "uiTheme": "vs",
+        "path": "./themes/patzcode-rojo-claro-color-theme.json"
+      },
+      {
+        "id": "PatzCode Verde Oscuro",
+        "label": "PatzCode Verde Oscuro",
+        "uiTheme": "vs-dark",
+        "path": "./themes/patzcode-verde-oscuro-color-theme.json"
+      },
+      {
+        "id": "PatzCode Verde Claro",
+        "label": "PatzCode Verde Claro",
+        "uiTheme": "vs",
+        "path": "./themes/patzcode-verde-claro-color-theme.json"
+      }
+    ]
+  }
+}

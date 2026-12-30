@@ -1,0 +1,25 @@
+# PatzCode Azul: colores de herdr, generados por generar.py
+
+[theme.custom.dark]
+panel_bg = "reset"
+sidebar_bg = "reset"
+active_row_bg = "#212E37"
+selection_bg = "#2B3F4E"
+accent = "#4E9BCD"
+text = "#E3E6E8"
+red = "#E8877B"
+green = "#8FC79A"
+yellow = "#D9B67C"
+blue = "#7DB6E0"
+
+[theme.custom.light]
+panel_bg = "reset"
+sidebar_bg = "reset"
+active_row_bg = "#E0E9EF"
+selection_bg = "#CFE3F1"
+accent = "#22618C"
+text = "#1B1F23"
+red = "#B3362B"
+green = "#3A7136"
+yellow = "#875A00"
+blue = "#1D5A85"
